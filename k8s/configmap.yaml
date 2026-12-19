@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: caseflow-config
+  namespace: caseflow
+data:
+  DB_URL: jdbc:postgresql://postgres:5432/caseflow
+  KAFKA_ENABLED: "true"
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  KAFKA_TOPIC: case-lifecycle-events
+  KAFKA_TOPIC_PARTITIONS: "3"
+  KAFKA_TOPIC_REPLICAS: "1"
+  KAFKA_CONSUMER_GROUP: caseflow-audit-consumer

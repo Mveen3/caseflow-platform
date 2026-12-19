@@ -114,6 +114,3 @@ kubectl -n caseflow port-forward svc/caseflow-app 8080:80
 - **Dual-write gap:** Publishing to Kafka in `AFTER_COMMIT` prevents phantom events on DB rollback, but if the app crashes *between* DB commit and Kafka send, an event can be lost. Production solution: **Transactional Outbox** table + Debezium/poller.
 - **No auth yet:** Add OAuth2/JWT (Spring Security) before exposing externally.
 - **Single-node demo Kafka/DB in `k8s/`:** Kept minimal for local learning; use managed RDS/MSK and multi-replica clusters in production.
-
-## Study Guide
-See [INTERVIEW_CHEATSHEET.md](./INTERVIEW_CHEATSHEET.md) for a concise walkthrough of the codebase, core concepts, and common design questions.
